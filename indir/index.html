@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tosbik'i indir</title>
+<meta name="description" content="Tosbik: İngilizceyi eğlenerek öğren. App Store ve Google Play'de ücretsiz.">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b6f8f;color:#fff;text-align:center;padding:24px}
+  h1{font-size:2rem;margin:.4em 0}
+  a.btn{display:block;width:260px;margin:10px auto;padding:14px 0;border-radius:999px;background:#FFF8E1;color:#123047;
+        font-weight:700;text-decoration:none;font-size:1.1rem}
+</style>
+<script>
+  // Instagram'dan gelen telefon doğrudan mağazasına gider.
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = 'https://apps.apple.com/tr/app/id6833373042';
+    var android = 'https://play.google.com/store/apps/details?id=com.ozancolak.englishlearning&referrer=utm_source%3Dinstagram';
+    if (/iPhone|iPad|iPod/i.test(ua)) location.replace(ios);
+    else if (/Android/i.test(ua)) location.replace(android);
+  })();
+</script>
+</head>
+<body>
+  <h1>🐢 Tosbik</h1>
+  <p>İngilizceyi eğlenerek öğren. Ücretsiz indir:</p>
+  <a class="btn" href="https://apps.apple.com/tr/app/id6833373042">App Store</a>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.ozancolak.englishlearning&amp;referrer=utm_source%3Dinstagram">Google Play</a>
+</body>
+</html>
