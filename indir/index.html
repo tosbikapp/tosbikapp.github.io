@@ -13,11 +13,21 @@
         font-weight:700;text-decoration:none;font-size:1.1rem}
 </style>
 <script>
-  // Instagram'dan gelen telefon doğrudan mağazasına gider.
+  // Telefon doğrudan mağazasına gider. ?k=kaynak (ör. uygulama içi
+  // paylaşım: paylasim, oyun daveti: davet) Play referrer'ına utm_source
+  // olarak geçer; parametre yoksa Instagram sayılır.
   (function () {
     var ua = navigator.userAgent || '';
+    var m = /[?&]k=([a-z0-9_-]{1,32})/i.exec(location.search);
+    var src = m ? m[1] : 'instagram';
     var ios = 'https://apps.apple.com/tr/app/id6833373042';
-    var android = 'https://play.google.com/store/apps/details?id=com.ozancolak.englishlearning&referrer=utm_source%3Dinstagram';
+    var android = 'https://play.google.com/store/apps/details?id=com.ozancolak.englishlearning&referrer=utm_source%3D' + src;
+    var links = document.getElementsByTagName('a');
+    document.addEventListener('DOMContentLoaded', function () {
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].href.indexOf('play.google.com') > -1) links[i].href = android;
+      }
+    });
     if (/iPhone|iPad|iPod/i.test(ua)) location.replace(ios);
     else if (/Android/i.test(ua)) location.replace(android);
   })();
